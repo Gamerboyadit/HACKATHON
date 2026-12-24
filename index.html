@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#176b5b" />
+  <title>DailyFix — Everyday life, organised</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="DailyFix home">
+        <span class="brand-mark">✓</span>
+        <span>Daily<span class="brand-accent">Fix</span><small>Everyday life, organised.</small></span>
+      </a>
+      <button id="themeBtn" class="icon-btn" aria-label="Toggle dark mode" title="Toggle theme">☾</button>
+    </header>
+
+    <main>
+      <section class="welcome">
+        <div>
+          <p class="eyebrow" id="todayLabel">YOUR DAILY OVERVIEW</p>
+          <h1>Hello there 👋</h1>
+          <p class="muted">A little planning makes every day easier.</p>
+        </div>
+        <div class="date-chip" id="dateChip"></div>
+      </section>
+
+      <section class="stats-grid" aria-label="Overview">
+        <article class="stat-card">
+          <span class="stat-icon green">✓</span>
+          <div><p>Tasks left</p><strong id="taskStat">0</strong></div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon orange">रु</span>
+          <div><p>Spent this month</p><strong id="expenseStat">रु 0</strong></div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon blue">▣</span>
+          <div><p>Shopping items</p><strong id="shoppingStat">0</strong></div>
+        </article>
+      </section>
+
+      <nav class="tabs" aria-label="DailyFix sections">
+        <button class="tab active" data-tab="overview">Overview</button>
+        <button class="tab" data-tab="tasks">Tasks</button>
+        <button class="tab" data-tab="money">Money</button>
+        <button class="tab" data-tab="shopping">Shopping</button>
+        <button class="tab" data-tab="bills">Bills</button>
+      </nav>
+
+      <section id="overview" class="page active">
+        <div class="section-heading">
+          <div><p class="eyebrow">MAKE TODAY COUNT</p><h2>Today's priorities</h2></div>
+          <button class="text-btn" data-go="tasks">See all →</button>
+        </div>
+        <div class="panel">
+          <div id="overviewTasks" class="compact-list empty">No tasks yet. Add your first task below.</div>
+          <form id="quickTaskForm" class="inline-form">
+            <input id="quickTaskInput" type="text" maxlength="90" placeholder="Add a task for today…" required />
+            <button class="primary-btn" type="submit">Add</button>
+          </form>
+        </div>
+
+        <div class="two-col">
+          <article class="panel">
+            <div class="section-heading small"><h3>Spending snapshot</h3><button class="text-btn" data-go="money">Details</button></div>
+            <p class="muted tiny">Your recorded spending this month</p>
+            <strong class="big-number" id="overviewSpend">रु 0</strong>
+            <div class="progress-track"><div id="spendProgress" class="progress-fill"></div></div>
+            <p class="tiny muted" id="budgetCaption">Set a monthly budget in Money.</p>
+          </article>
+          <article class="panel">
+            <div class="section-heading small"><h3>Upcoming bills</h3><button class="text-btn" data-go="bills">Details</button></div>
+            <div id="overviewBills" class="compact-list empty">No bills added.</div>
+          </article>
+        </div>
+
+        <article class="panel">
+          <div class="section-heading small"><h3>Quick note</h3><span class="tiny muted">Saved automatically</span></div>
+          <textarea id="dailyNote" rows="3" placeholder="Write a reminder, idea or note…"></textarea>
+        </article>
+      </section>
+
+      <section id="tasks" class="page">
+        <div class="section-heading"><div><p class="eyebrow">STAY ON TRACK</p><h2>Task manager</h2></div></div>
+        <form id="taskForm" class="panel form-grid">
+          <label>What needs to be done?<input id="taskInput" maxlength="90" placeholder="e.g. Pick up groceries" required /></label>
+          <label>Due date<input id="taskDate" type="date" /></label>
+          <button class="primary-btn" type="submit">＋ Add task</button>
+        </form>
+        <div class="filter-row">
+          <button class="filter active" data-filter="all">All</button>
+          <button class="filter" data-filter="pending">Pending</button>
+          <button class="filter" data-filter="done">Completed</button>
+        </div>
+        <div id="taskList" class="item-list"></div>
+      </section>
+
+      <section id="money" class="page">
+        <div class="section-heading"><div><p class="eyebrow">KNOW WHERE IT GOES</p><h2>Money tracker</h2></div></div>
+        <div class="money-summary panel">
+          <div><p class="muted">This month's expenses</p><strong id="moneyTotal" class="big-number">रु 0</strong></div>
+          <label class="budget-input">Monthly budget (रु)<input id="budgetInput" type="number" min="0" placeholder="e.g. 15000" /></label>
+        </div>
+        <form id="expenseForm" class="panel form-grid">
+          <label>Expense description<input id="expenseName" maxlength="70" placeholder="e.g. Bus fare" required /></label>
+          <label>Amount (रु)<input id="expenseAmount" type="number" min="1" step="0.01" placeholder="250" required /></label>
+          <label>Category<select id="expenseCategory"><option>Food</option><option>Transport</option><option>Home</option><option>Bills</option><option>Health</option><option>Other</option></select></label>
+          <button class="primary-btn" type="submit">＋ Add expense</button>
+        </form>
+        <div class="section-heading small"><h3>Recent expenses</h3><span class="tiny muted">Newest first</span></div>
+        <div id="expenseList" class="item-list"></div>
+      </section>
+
+      <section id="shopping" class="page">
+        <div class="section-heading"><div><p class="eyebrow">DON'T FORGET THE ESSENTIALS</p><h2>Shopping list</h2></div></div>
+        <form id="shoppingForm" class="panel inline-form">
+          <input id="shoppingInput" maxlength="70" placeholder="Add an item, e.g. Rice" required />
+          <button class="primary-btn" type="submit">Add item</button>
+        </form>
+        <div class="shopping-total panel"><span>Estimated total</span><strong id="shoppingTotal">रु 0</strong></div>
+        <div id="shoppingList" class="item-list"></div>
+      </section>
+
+      <section id="bills" class="page">
+        <div class="section-heading"><div><p class="eyebrow">PAY ON TIME</p><h2>Bill reminders</h2></div></div>
+        <form id="billForm" class="panel form-grid">
+          <label>Bill name<input id="billName" maxlength="70" placeholder="e.g. Electricity" required /></label>
+          <label>Amount (रु)<input id="billAmount" type="number" min="0" step="0.01" placeholder="1200" /></label>
+          <label>Due date<input id="billDate" type="date" required /></label>
+          <button class="primary-btn" type="submit">＋ Add bill</button>
+        </form>
+        <div id="billList" class="item-list"></div>
+      </section>
+    </main>
+
+    <footer>
+      <strong>DailyFix</strong> · Made to make everyday life easier.
+      <p>Demo project · Data is saved in this browser only.</p>
+    </footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
